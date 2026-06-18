@@ -1,35 +1,70 @@
 /**
- * Color tokens — single source of truth for the palette.
+ * Color tokens — single source of truth, theme-aware via CSS custom properties.
  *
- * Tuned for a financial dashboard: a trustworthy blue as primary, plus
- * semantic colors that map to domain concepts (success = deposits/credit,
- * danger = withdraws/debit). Never hardcode hex values in components — always
- * reference `theme.colors.*`.
+ * The actual color VALUES for both schemes (light + dark) are declared as CSS
+ * variables in `GlobalStyle` (`:root` and `.dark`). Here we only reference them
+ * through `var(--token)`. The payoff:
+ *
+ * - Switching theme is a single class toggle on `<html>` — no React re-render
+ *   of styled definitions, and no flash of the wrong theme.
+ * - SSR output is scheme-agnostic (it emits `var(--token)`, not a resolved
+ *   color), so server and client markup always match.
+ *
+ * Never hardcode hex/oklch in components — always reference `theme.colors.*`.
  */
 export const colors = {
-  primary: "#2563eb",
-  primaryHover: "#1d4ed8",
-  secondary: "#7c3aed",
-  secondaryHover: "#6d28d9",
+  // Surfaces & text (semantic, shadcn-style)
+  background: "var(--background)",
+  foreground: "var(--foreground)",
+  card: "var(--card)",
+  cardForeground: "var(--card-foreground)",
+  popover: "var(--popover)",
+  popoverForeground: "var(--popover-foreground)",
 
-  success: "#16a34a",
-  warning: "#d97706",
-  danger: "#dc2626",
-  info: "#0ea5e9",
+  primary: "var(--primary)",
+  primaryHover: "var(--primary-hover)",
+  primaryForeground: "var(--primary-foreground)",
+  secondary: "var(--secondary)",
+  secondaryForeground: "var(--secondary-foreground)",
+  muted: "var(--muted)",
+  mutedForeground: "var(--muted-foreground)",
+  accent: "var(--accent)",
+  accentForeground: "var(--accent-foreground)",
+  destructive: "var(--destructive)",
 
-  background: "#f6f7f9",
-  surface: "#ffffff",
-  surfaceMuted: "#f1f5f9",
+  border: "var(--border)",
+  borderStrong: "var(--border-strong)",
+  input: "var(--input)",
+  ring: "var(--ring)",
+  focusRing: "var(--focus-ring)",
+  overlay: "var(--overlay)",
 
-  text: "#0f172a",
-  textSecondary: "#64748b",
-  textInverse: "#ffffff",
+  // Chart palette (for the dashboard visualizations)
+  chart1: "var(--chart-1)",
+  chart2: "var(--chart-2)",
+  chart3: "var(--chart-3)",
+  chart4: "var(--chart-4)",
+  chart5: "var(--chart-5)",
 
-  border: "#e2e8f0",
-  borderStrong: "#cbd5e1",
+  // Sidebar (dashboard-only chrome)
+  sidebar: "var(--sidebar)",
+  sidebarForeground: "var(--sidebar-foreground)",
+  sidebarPrimary: "var(--sidebar-primary)",
+  sidebarPrimaryForeground: "var(--sidebar-primary-foreground)",
+  sidebarAccent: "var(--sidebar-accent)",
+  sidebarAccentForeground: "var(--sidebar-accent-foreground)",
+  sidebarBorder: "var(--sidebar-border)",
+  sidebarRing: "var(--sidebar-ring)",
 
-  overlay: "rgba(15, 23, 42, 0.45)",
-  focusRing: "rgba(37, 99, 235, 0.35)",
+  // Legacy aliases — kept so the existing component library reads unchanged.
+  // `success` = deposits/credit, `danger` = withdraws/debit (domain mapping).
+  text: "var(--foreground)",
+  textSecondary: "var(--muted-foreground)",
+  textInverse: "var(--primary-foreground)",
+  surface: "var(--card)",
+  surfaceMuted: "var(--muted)",
+  danger: "var(--destructive)",
+  success: "var(--chart-3)",
 } as const;
 
 export type Colors = typeof colors;

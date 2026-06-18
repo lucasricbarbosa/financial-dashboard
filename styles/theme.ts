@@ -1,9 +1,9 @@
+import { borderRadius } from "./tokens/borderRadius";
+import { breakpoints, media } from "./tokens/breakpoints";
 import { colors } from "./tokens/colors";
+import { shadows } from "./tokens/shadows";
 import { spacing } from "./tokens/spacing";
 import { typography } from "./tokens/typography";
-import { breakpoints, media } from "./tokens/breakpoints";
-import { shadows } from "./tokens/shadows";
-import { borderRadius } from "./tokens/borderRadius";
 
 /**
  * The single theme object consumed via styled-components' ThemeProvider.

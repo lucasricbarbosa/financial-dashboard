@@ -2,7 +2,8 @@
 export { theme } from "./theme";
 export type { Theme } from "./theme";
 export { GlobalStyle } from "./GlobalStyle";
-export { ThemeProvider } from "./ThemeProvider";
+export { ThemeProvider, useTheme, THEME_STORAGE_KEY } from "./ThemeProvider";
+export type { ColorScheme } from "./ThemeProvider";
 
 export { colors } from "./tokens/colors";
 export { spacing } from "./tokens/spacing";
