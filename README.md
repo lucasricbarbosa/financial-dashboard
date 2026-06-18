@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BIX Financial — Dashboard
 
-## Getting Started
+A login-protected financial dashboard built with **Next.js 16 (App Router)**,
+**React 19**, **TypeScript**, and **styled-components**. This README currently
+documents setup and the **authentication layer**; dashboard features (summary
+cards, charts, global filters, sidebar) are tracked separately in `HANDOFF.md`.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visiting any protected route while signed out redirects you to **`/login`**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Authentication is a **demo with no backend or database**. Any input that passes
+validation is accepted:
 
-## Learn More
+- **Email** — any valid email format (e.g. `you@company.com`)
+- **Password** — any value with **6 or more characters**
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev          # start the dev server
+npm run build        # production build
+npm run start        # serve the production build
+npm run lint         # ESLint
+npm run test         # Jest + React Testing Library
+npm run format       # Prettier (write) · format:check to verify
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Authentication
 
-## Deploy on Vercel
+The auth flow is intentionally simple and DB-free, but wired end to end.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Validation** — `react-hook-form` + `zod` (`features/auth/schema.ts`). Email
+  must be a valid format; password must be ≥ 6 characters. Errors render inline
+  per field with `aria` associations.
+- **Fake sign-in** — `features/auth/useLogin.ts` simulates ~900 ms of latency so
+  the **button shows a loading state** (disabled + spinner), then completes.
+- **Session = a cookie** — on success a token is written to the `bix_session`
+  cookie (`features/auth/session.ts`). A cookie (not `localStorage`) is used so
+  the **server can read it**. It survives refreshes and lasts 7 days.
+- **Route protection** — `proxy.ts` at the project root guards every route:
+  unauthenticated users hitting the dashboard (`/`) are redirected to `/login`,
+  and already-authenticated users hitting `/login` are sent to `/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+  > **Next.js 16 note:** the `middleware` file convention was **renamed to
+  > `proxy`** in v16 (same capability). `proxy.ts` _is_ the middleware the brief
+  > asks for. See `node_modules/next/dist/docs/.../proxy.md`.
+
+- **Logout** — `components/auth/LogoutButton` clears the cookie and returns to
+  `/login`.
+- **No data cache for auth** — session state lives only in the cookie; the
+  Next.js cache is reserved for the future transactions data layer.
+
+### Where things live
+
+```
+app/
+  (auth)/login/page.tsx          # public login route (server shell)
+  page.tsx                       # dashboard at "/", protected (placeholder)
+components/
+  auth/                          # LoginScreen, LoginForm, BrandPanel, LogoutButton
+  ui/                            # Button (+loading), Input, Field, Spinner, …
+  dashboard/DashboardHome        # protected placeholder with logout
+features/auth/
+  schema.ts                      # zod schema
+  useLogin.ts                    # fake auth + loading + redirect
+  session.ts                     # cookie read/write/clear helpers
+proxy.ts                         # route protection (Next 16 "middleware")
+```
+
+Server vs client: pages/layout stay **server components**; the interactive form
+and chrome are **client components** marked with `"use client"`. styled-components
+are SSR-rendered through `lib/registry.tsx`, so there's no flash or hydration
+mismatch (verified with a production build).
+
+## Testing
+
+```bash
+npm run test
+```
+
+Jest + React Testing Library (configured via `next/jest` in `jest.config.js`).
+Coverage for the auth layer:
+
+- **schema** — rejects invalid email and short passwords; accepts a valid email
+  with a 6+ character password.
+- **session helpers** — token round-trip plus cookie set / read / clear.
+- **LoginForm** — renders fields and the demo disclaimer, shows validation
+  errors on invalid submit, shows the button loading state, and redirects to `/`
+  on a valid submit.

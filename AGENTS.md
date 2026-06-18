@@ -1,7 +1,9 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+
 <!-- END:nextjs-agent-rules -->
 
 ---
@@ -55,25 +57,27 @@ easy to navigate.
 
 ~50,000 rows. Each record:
 
-| field              | type   | meaning                                                                 |
-| ------------------ | ------ | ----------------------------------------------------------------------- |
-| `date`             | number | Transaction date, **EPOCH milliseconds**.                               |
-| `amount`           | string | Value in **cents, no decimal separator**. `"5565"` means **55.65**.     |
-| `transaction_type` | string | `"deposit"` = revenue, `"withdraw"` = expense.                          |
-| `currency`         | string | Currency code (dataset is entirely `"brl"`).                            |
-| `account`          | string | Company that is the source/destination of the transaction.             |
-| `industry`         | string | Industry category the company belongs to.                              |
-| `state`            | string | US-style 2-letter state code where the company is incorporated.        |
+| field              | type   | meaning                                                             |
+| ------------------ | ------ | ------------------------------------------------------------------- |
+| `date`             | number | Transaction date, **EPOCH milliseconds**.                           |
+| `amount`           | string | Value in **cents, no decimal separator**. `"5565"` means **55.65**. |
+| `transaction_type` | string | `"deposit"` = revenue, `"withdraw"` = expense.                      |
+| `currency`         | string | Currency code (dataset is entirely `"brl"`).                        |
+| `account`          | string | Company that is the source/destination of the transaction.          |
+| `industry`         | string | Industry category the company belongs to.                           |
+| `state`            | string | US-style 2-letter state code where the company is incorporated.     |
 
 Observed shape of the dataset (useful for designing filters/aggregations):
+
 - **50,000** rows — roughly balanced (~24.9k deposits / ~25.0k withdraws).
 - **103** distinct accounts, **10** industries, **26** states, currency is only `brl`.
 - Date range **2021-11-10 → 2023-11-30**.
 
 **Gotchas:**
+
 - `amount` is a string in cents → parse with `Number(amount) / 100` before any
   math or display. Never sum the raw strings.
-- `date` is ms epoch → `new Date(date)`. Filters are by date *range*.
+- `date` is ms epoch → `new Date(date)`. Filters are by date _range_.
 - 50k rows is enough that filtering/aggregation should be done efficiently
   (memoized derivations, avoid re-parsing on every render).
 
