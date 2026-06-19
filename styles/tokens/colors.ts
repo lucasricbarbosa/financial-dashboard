@@ -65,6 +65,11 @@ export const colors = {
   surfaceMuted: "var(--muted)",
   danger: "var(--destructive)",
   success: "var(--chart-3)",
+
+  // Status palette — semantic feedback colors shared by toasts, banners, badges.
+  // `success`/`danger` above complete the set (deposit-green / withdraw-red).
+  warning: "var(--warning)",
+  info: "var(--info)",
 } as const;
 
 export type Colors = typeof colors;

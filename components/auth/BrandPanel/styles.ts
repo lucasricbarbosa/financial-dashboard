@@ -25,12 +25,20 @@ export const Panel = styled.aside`
     flex-direction: column;
     justify-content: space-between;
     padding: 52px;
-    background: linear-gradient(
-      150deg,
-      ${({ theme }) => theme.colors.secondary} 0%,
-      ${GRADIENT_MID} 55%,
-      ${GRADIENT_END} 100%
-    );
+    background-image: url("/login-aside-img.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: ${({ theme }) => theme.colors.primary};
+      mix-blend-mode: multiply; /* dá o tom esverdeado sobre a imagem */
+      pointer-events: none;
+      opacity: 0.7;
+    }
   }
 `;
 

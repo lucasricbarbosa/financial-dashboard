@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const Page = styled.div`
+export const Main = styled.div`
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -31,7 +31,7 @@ export const Brand = styled.div`
 export const BrandName = styled.span`
   font-size: 16.5px;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
-  letter-spacing: -0.02em;
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacings.tight};
 `;
 
 export const Actions = styled.div`
@@ -40,24 +40,26 @@ export const Actions = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
 `;
 
-export const Main = styled.main`
+/** Main content column — centered with a max width, matching the reference. */
+export const Content = styled.main`
   flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.lg};
   padding: ${({ theme }) => theme.spacing.xl} ${({ theme }) => theme.spacing.lg};
+
+  ${({ theme }) => theme.media.md} {
+    padding: ${({ theme }) => theme.spacing.xl};
+  }
 `;
 
-export const Placeholder = styled.div`
-  width: 100%;
-  max-width: 520px;
-  text-align: center;
-  background: ${({ theme }) => theme.colors.card};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.borderRadius.lg};
-  box-shadow: ${({ theme }) => theme.shadows.sm};
-  padding: ${({ theme }) => theme.spacing.xxl}
-    ${({ theme }) => theme.spacing.xl};
+export const PageHeading = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
 `;
 
 export const Eyebrow = styled.p`
@@ -66,18 +68,17 @@ export const Eyebrow = styled.p`
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.primary};
-  margin-bottom: ${({ theme }) => theme.spacing.sm};
 `;
 
 export const Title = styled.h1`
-  font-size: 24px;
+  font-size: ${({ theme }) => theme.typography.sizes.xl};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
-  letter-spacing: -0.02em;
-  margin-bottom: ${({ theme }) => theme.spacing.sm};
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacings.tight};
+  overflow-wrap: anywhere;
 `;
 
 export const Lead = styled.p`
   font-size: ${({ theme }) => theme.typography.sizes.sm};
   color: ${({ theme }) => theme.colors.mutedForeground};
-  line-height: 1.6;
+  line-height: ${({ theme }) => theme.typography.lineHeights.normal};
 `;

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 
 import { LogOut } from "lucide-react";
 
-import { Button } from "@/components";
+import { Button, useToast } from "@/components";
 import type { ButtonProps } from "@/components";
 import { clearSession } from "@/features/auth";
 
@@ -21,9 +21,13 @@ export function LogoutButton({
   ...rest
 }: LogoutButtonProps) {
   const router = useRouter();
+  const { toast } = useToast();
 
   function handleLogout() {
     clearSession();
+    toast.info("Signed out", {
+      description: "Your session has ended. See you soon.",
+    });
     router.replace("/login");
     router.refresh();
   }

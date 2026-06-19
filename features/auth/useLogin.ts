@@ -4,6 +4,8 @@ import { useCallback, useState } from "react";
 
 import { useRouter } from "next/navigation";
 
+import { useToast } from "@/components";
+
 import { loginSchema } from "./schema";
 import type { LoginValues } from "./schema";
 import { createSessionToken, persistSession } from "./session";
@@ -35,6 +37,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  */
 export function useLogin(): UseLoginResult {
   const router = useRouter();
+  const { toast } = useToast();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,6 +57,12 @@ export function useLogin(): UseLoginResult {
 
         persistSession(createSessionToken(parsed.data.email));
 
+        // Fired before navigating — the ToastProvider lives in the root layout,
+        // so the toast survives the transition and greets the user on arrival.
+        toast.success("Welcome back", {
+          description: "You're signed in to your dashboard.",
+        });
+
         // `replace` so login isn't in the history stack; `refresh` re-runs the
         // proxy/server components with the new cookie in place.
         router.replace(POST_LOGIN_PATH);
@@ -66,7 +75,7 @@ export function useLogin(): UseLoginResult {
         setIsPending(false);
       }
     },
-    [router],
+    [router, toast],
   );
 
   return { login, isPending, error };

@@ -36,6 +36,8 @@ export const GlobalStyle = createGlobalStyle`
     --accent: oklch(0.9162 0.1438 152.3);
     --accent-foreground: oklch(0.4479 0.1083 151.33);
     --destructive: oklch(0.6368 0.2078 25.33);
+    --warning: oklch(0.7686 0.1647 70.08);
+    --info: oklch(0.6231 0.188 259.81);
     --border: oklch(0.9288 0.0126 255.51);
     --border-strong: oklch(0.86 0.0126 255.51);
     --input: oklch(0.9288 0.0126 255.51);
@@ -78,6 +80,8 @@ export const GlobalStyle = createGlobalStyle`
     --accent: oklch(0.3925 0.0896 152.54);
     --accent-foreground: oklch(0.8871 0.2122 128.5);
     --destructive: oklch(0.4437 0.1613 26.9);
+    --warning: oklch(0.7686 0.1647 70.08);
+    --info: oklch(0.6231 0.188 259.81);
     --border: oklch(0.2795 0.0368 260.03);
     --border-strong: oklch(0.38 0.0368 260.03);
     --input: oklch(0.2795 0.0368 260.03);

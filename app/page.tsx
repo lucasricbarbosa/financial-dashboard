@@ -1,10 +1,13 @@
-import { DashboardHome } from "@/components/dashboard/DashboardHome";
+import { DashboardHome } from "@/components/dashboard";
+import { getTransactions } from "@/features/transactions/data";
 
 /**
  * The dashboard lives at "/" and is protected by `proxy.ts` — unauthenticated
- * visitors are redirected to /login before this renders. Kept a thin server
- * shell; the interactive chrome lives in the `DashboardHome` client subtree.
+ * visitors are redirected to /login before this renders. This thin server shell
+ * loads + parses the dataset once (memoized) and hands it to the client
+ * `DashboardHome` subtree, which owns the interactive table and pagination.
  */
-export default function Home() {
-  return <DashboardHome />;
+export default async function Home() {
+  const transactions = await getTransactions();
+  return <DashboardHome transactions={transactions} />;
 }
