@@ -30,8 +30,9 @@ describe("useTransactionsTable", () => {
   });
 
   it("advances pages and slices the right rows", () => {
+    const rows = makeRows(25);
     const { result } = renderHook(() =>
-      useTransactionsTable({ source: makeRows(25), pageSize: 10 }),
+      useTransactionsTable({ source: rows, pageSize: 10 }),
     );
 
     act(() => result.current.nextPage());
@@ -44,8 +45,9 @@ describe("useTransactionsTable", () => {
   });
 
   it("clamps navigation to the valid page range", () => {
+    const rows = makeRows(25);
     const { result } = renderHook(() =>
-      useTransactionsTable({ source: makeRows(25), pageSize: 10 }),
+      useTransactionsTable({ source: rows, pageSize: 10 }),
     );
 
     act(() => result.current.goToPage(99));
@@ -54,6 +56,19 @@ describe("useTransactionsTable", () => {
     act(() => result.current.prevPage());
     act(() => result.current.prevPage());
     act(() => result.current.prevPage());
+    expect(result.current.pageIndex).toBe(0);
+  });
+
+  it("resets to the first page when the rows change (e.g. filters applied)", () => {
+    const { result, rerender } = renderHook(
+      ({ source }) => useTransactionsTable({ source, pageSize: 10 }),
+      { initialProps: { source: makeRows(25) } },
+    );
+
+    act(() => result.current.goToPage(2));
+    expect(result.current.pageIndex).toBe(2);
+
+    rerender({ source: makeRows(8) });
     expect(result.current.pageIndex).toBe(0);
   });
 

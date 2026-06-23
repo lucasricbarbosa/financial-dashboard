@@ -17,7 +17,6 @@ describe("Pagination", () => {
       <Pagination page={5} pageCount={10} onPageChange={() => {}} />,
     );
 
-    // Window centers on the current page: 4, 5, 6.
     expect(screen.getByRole("button", { name: "Page 4" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Page 6" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Page 5" })).toHaveAttribute(

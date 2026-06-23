@@ -4,14 +4,21 @@ import { render } from "@testing-library/react";
 import type { RenderOptions } from "@testing-library/react";
 import { ThemeProvider } from "styled-components";
 
+import { ToastProvider } from "@/components";
 import { theme } from "@/styles/theme";
 
 /**
- * Wraps the styled-components ThemeProvider so components that read
- * `${({ theme }) => ...}` resolve their tokens during tests.
+ * Mirrors the app's root providers for tests: the styled-components
+ * ThemeProvider (so `${({ theme }) => ...}` tokens resolve) plus the
+ * ToastProvider (so components that call `useToast` — e.g. via `useLogin` /
+ * `useLogout` — render without throwing).
  */
 function Providers({ children }: { children: ReactNode }) {
-  return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider theme={theme}>
+      <ToastProvider>{children}</ToastProvider>
+    </ThemeProvider>
+  );
 }
 
 /** `render` with the design-system theme always in context. */

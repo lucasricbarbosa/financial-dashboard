@@ -23,12 +23,6 @@ export const metadata: Metadata = {
   description:
     "Analyze balances, revenue, expenses, and transactions with BIX Financial.",
 };
-
-/**
- * Runs before paint to apply the saved (or system) color scheme to <html>,
- * so there's no flash of the wrong theme on load. Mirrors `THEME_STORAGE_KEY`
- * and the `dark` class used by the styled-components theme.
- */
 const themeScript = `(function(){try{var s=localStorage.getItem('theme');if(s!=='light'&&s!=='dark'){s=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var e=document.documentElement;e.classList.toggle('dark',s==='dark');e.style.colorScheme=s;}catch(e){}})();`;
 
 export default function RootLayout({

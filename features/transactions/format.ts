@@ -10,6 +10,19 @@ const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   currency: "BRL",
 });
 
+/** Compact currency for tight spots like chart axes — `1780156` → `"R$ 1,8 mi"`. */
+const compactCurrencyFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+const percentFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "2-digit",
@@ -31,6 +44,24 @@ export function formatSignedAmount(
 ): string {
   const sign = type === "deposit" ? "+" : "−";
   return `${sign}${formatCurrencyBRL(amount)}`;
+}
+
+/** `55.65` → `"R$ 55,65"` for tight spots (chart axes), compacted past 1k. */
+export function formatCompactCurrencyBRL(amount: number): string {
+  return compactCurrencyFormatter.format(amount);
+}
+
+/**
+ * A signed percentage for the card deltas — `0.124` → `"+12,4%"`, `-0.08` →
+ * `"−8%"` (true minus sign). `null` (an undefined change, e.g. growth from a
+ * zero baseline) renders as an em dash.
+ */
+export function formatPercentDelta(ratio: number | null): string {
+  if (ratio === null) return "—";
+  const formatted = percentFormatter.format(Math.abs(ratio));
+  if (ratio > 0) return `+${formatted}`;
+  if (ratio < 0) return `−${formatted}`;
+  return formatted;
 }
 
 /** Epoch ms → `"Apr 28, 2023"`. */

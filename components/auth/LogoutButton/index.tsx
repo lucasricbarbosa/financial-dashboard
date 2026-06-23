@@ -1,39 +1,26 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-
 import { LogOut } from "lucide-react";
 
-import { Button, useToast } from "@/components";
+import { Button } from "@/components";
 import type { ButtonProps } from "@/components";
-import { clearSession } from "@/features/auth";
+import { useLogout } from "@/features/auth";
 
 type LogoutButtonProps = Omit<ButtonProps, "onClick" | "loading">;
 
 /**
- * Clears the session cookie and returns the user to /login. `router.refresh()`
- * re-runs the proxy with the cookie gone, so any protected route bounces back
- * to login as expected.
+ * Clears the session and returns the user to /login, reusing the shared
+ * `useLogout` flow (the same one the dashboard sidebar uses).
  */
 export function LogoutButton({
   variant = "secondary",
   children = "Logout",
   ...rest
 }: LogoutButtonProps) {
-  const router = useRouter();
-  const { toast } = useToast();
-
-  function handleLogout() {
-    clearSession();
-    toast.info("Signed out", {
-      description: "Your session has ended. See you soon.",
-    });
-    router.replace("/login");
-    router.refresh();
-  }
+  const logout = useLogout();
 
   return (
-    <Button variant={variant} onClick={handleLogout} {...rest}>
+    <Button variant={variant} onClick={logout} {...rest}>
       <LogOut size={16} aria-hidden />
       {children}
     </Button>

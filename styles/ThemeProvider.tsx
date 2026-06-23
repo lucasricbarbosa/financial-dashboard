@@ -61,9 +61,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyScheme(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Ignore unavailable storage (private mode, etc.).
-    }
+    } catch {}
   }, []);
 
   const toggle = useCallback(() => {
@@ -72,14 +70,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       applyScheme(next);
       try {
         localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        // Ignore unavailable storage.
-      }
+      } catch {}
       return next;
     });
   }, []);
 
-  // Sync across tabs/windows so the theme stays consistent everywhere.
   useEffect(() => {
     function onStorage(event: StorageEvent) {
       if (event.key !== THEME_STORAGE_KEY) return;

@@ -1,76 +1,58 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useMemo } from "react";
 
-import { Logo, ThemeToggle } from "@/components";
-import { LogoutButton } from "@/components/auth";
-import { parseSessionToken, readSessionToken } from "@/features/auth";
+import {
+  deriveDateBounds,
+  deriveFilterOptions,
+  useDashboardData,
+  useFilters,
+} from "@/features/transactions";
 import type { Transaction } from "@/features/transactions";
 
+import { ChartsSection } from "../Charts";
+import { DashboardLayout } from "../DashboardLayout";
+import { FilterBar } from "../FilterBar";
+import { SummaryCards } from "../SummaryCards";
 import { TransactionsTable } from "../TransactionsTable";
-import {
-  Actions,
-  Brand,
-  BrandName,
-  Content,
-  Eyebrow,
-  Header,
-  Lead,
-  Main,
-  PageHeading,
-  Title,
-} from "./styles";
-
-/** The cookie doesn't change while on this page, so there's nothing to subscribe to. */
-const noopSubscribe = () => () => {};
 
 export interface DashboardHomeProps {
-  /** Parsed dataset, loaded server-side and handed to the client table. */
+  /** Parsed dataset, loaded server-side and handed to the client widgets. */
   transactions: Transaction[];
 }
 
 /**
- * Protected dashboard home. Renders the app chrome (brand, theme toggle,
- * logout) and — for this milestone — the transactions table. Summary cards,
- * charts, the global filter bar, and the sidebar land in later milestones.
+ * Protected dashboard home. Reads the global filter selection (`useFilters`)
+ * and runs the shared derivation pipeline once (`useDashboardData`), so the
+ * summary cards, charts, and transactions table all describe the same filtered
+ * slice of the data — change a filter and every widget recomputes together.
  *
- * The greeting reads the email back from the session cookie via
- * `useSyncExternalStore`, which returns `null` for the server snapshot so the
- * markup stays stable (no hydration mismatch) without a setState-in-effect.
+ * The dropdown option lists are derived from the full dataset (not the filtered
+ * rows), so they stay stable as the user filters; this only recomputes if the
+ * dataset itself changes.
  */
 export function DashboardHome({ transactions }: DashboardHomeProps) {
-  const token = useSyncExternalStore(
-    noopSubscribe,
-    () => readSessionToken(),
-    () => null,
+  const { filters } = useFilters();
+  const options = useMemo(
+    () => deriveFilterOptions(transactions),
+    [transactions],
   );
-  const email = token ? (parseSessionToken(token)?.email ?? null) : null;
+  const dateBounds = useMemo(
+    () => deriveDateBounds(transactions),
+    [transactions],
+  );
+
+  const { filteredRows, metrics, monthly, balanceTrend } = useDashboardData(
+    transactions,
+    filters,
+  );
 
   return (
-    <Main>
-      <Header>
-        <Brand>
-          <Logo size={30} aria-hidden />
-          <BrandName>BIX Financial</BrandName>
-        </Brand>
-        <Actions>
-          <ThemeToggle />
-          <LogoutButton />
-        </Actions>
-      </Header>
-
-      <Content>
-        <PageHeading>
-          <Eyebrow>Dashboard</Eyebrow>
-          <Title>{email ? `Welcome back, ${email}` : "Transactions"}</Title>
-          <Lead>
-            Browse all financial activity below. Global filters, summary cards,
-            and charts arrive in the next milestones.
-          </Lead>
-        </PageHeading>
-
-        <TransactionsTable transactions={transactions} />
-      </Content>
-    </Main>
+    <DashboardLayout title="Overview">
+      <FilterBar options={options} dateBounds={dateBounds} />
+      <SummaryCards metrics={metrics} />
+      <ChartsSection monthly={monthly} balanceTrend={balanceTrend} />
+      <TransactionsTable transactions={filteredRows} />
+    </DashboardLayout>
   );
 }

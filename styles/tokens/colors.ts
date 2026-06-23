@@ -13,7 +13,6 @@
  * Never hardcode hex/oklch in components — always reference `theme.colors.*`.
  */
 export const colors = {
-  // Surfaces & text (semantic, shadcn-style)
   background: "var(--background)",
   foreground: "var(--foreground)",
   card: "var(--card)",
@@ -39,14 +38,12 @@ export const colors = {
   focusRing: "var(--focus-ring)",
   overlay: "var(--overlay)",
 
-  // Chart palette (for the dashboard visualizations)
   chart1: "var(--chart-1)",
   chart2: "var(--chart-2)",
   chart3: "var(--chart-3)",
   chart4: "var(--chart-4)",
   chart5: "var(--chart-5)",
 
-  // Sidebar (dashboard-only chrome)
   sidebar: "var(--sidebar)",
   sidebarForeground: "var(--sidebar-foreground)",
   sidebarPrimary: "var(--sidebar-primary)",
@@ -56,8 +53,6 @@ export const colors = {
   sidebarBorder: "var(--sidebar-border)",
   sidebarRing: "var(--sidebar-ring)",
 
-  // Legacy aliases — kept so the existing component library reads unchanged.
-  // `success` = deposits/credit, `danger` = withdraws/debit (domain mapping).
   text: "var(--foreground)",
   textSecondary: "var(--muted-foreground)",
   textInverse: "var(--primary-foreground)",
@@ -66,8 +61,6 @@ export const colors = {
   danger: "var(--destructive)",
   success: "var(--chart-3)",
 
-  // Status palette — semantic feedback colors shared by toasts, banners, badges.
-  // `success`/`danger` above complete the set (deposit-green / withdraw-red).
   warning: "var(--warning)",
   info: "var(--info)",
 } as const;

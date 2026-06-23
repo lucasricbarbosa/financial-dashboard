@@ -53,17 +53,12 @@ export function useTransactionsTable({
 }: UseTransactionsTableOptions): TransactionsTableModel {
   const [pageIndex, setPageIndex] = useState(0);
 
-  // Reset to the first page whenever the active filters change. This is the
-  // React-recommended "adjust state during render" pattern (no effect, no
-  // cascading render) and the one-line hook the future filter UI plugs into —
-  // pagination needs no other changes.
-  const [prevFilters, setPrevFilters] = useState(filters);
-  if (prevFilters !== filters) {
-    setPrevFilters(filters);
+  const [prev, setPrev] = useState({ source, filters });
+  if (prev.source !== source || prev.filters !== filters) {
+    setPrev({ source, filters });
     setPageIndex(0);
   }
 
-  // Stage 1 → 2: source → filtered. Recomputed only when source or filters change.
   const filteredRows = useMemo(
     () => applyFilters(source, filters),
     [source, filters],
@@ -72,12 +67,9 @@ export function useTransactionsTable({
   const totalRows = filteredRows.length;
   const pageCount = Math.max(1, Math.ceil(totalRows / pageSize));
 
-  // Clamp during render so the slice stays correct even on the render before
-  // the reset effect fires (e.g. filters shrink the result below the old page).
   const safePageIndex = Math.min(pageIndex, pageCount - 1);
   const start = safePageIndex * pageSize;
 
-  // Stage 2 → 3: filtered → current page slice.
   const pageRows = useMemo(
     () => filteredRows.slice(start, start + pageSize),
     [filteredRows, start, pageSize],

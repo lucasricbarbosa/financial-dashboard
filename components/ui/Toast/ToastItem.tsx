@@ -50,7 +50,6 @@ export function ToastItem({ toast, onDismiss }: ToastItemProps) {
     autoTimer.current = setTimeout(close, duration);
   }, [close, duration, leaving]);
 
-  // Arm the auto-dismiss on mount and clear timers on unmount.
   useEffect(() => {
     startAutoDismiss();
     return () => {

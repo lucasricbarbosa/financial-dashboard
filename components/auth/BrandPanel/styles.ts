@@ -5,15 +5,12 @@ import styled from "styled-components";
  * regardless of the active theme, so these decorative gradient stops and
  * on-dark text tints are local to it rather than global tokens.
  */
-const GRADIENT_MID = "oklch(0.26 0.05 262)";
-const GRADIENT_END = "oklch(0.21 0.04 266)";
 const ON_DARK = "oklch(0.98 0.003 248)";
 const ON_DARK_MUTED = "oklch(0.85 0.01 248 / 0.7)";
 const ON_DARK_FAINT = "oklch(0.85 0.01 248 / 0.55)";
 const GLASS_BG = "oklch(1 0 0 / 0.06)";
 const GLASS_BORDER = "oklch(1 0 0 / 0.1)";
 
-/** Right pane. Hidden below `lg`, where the layout collapses to the form only. */
 export const Panel = styled.aside`
   display: none;
 
@@ -42,7 +39,6 @@ export const Panel = styled.aside`
   }
 `;
 
-/** Soft radial glow, top-right (primary tint). */
 export const GlowTop = styled.div`
   position: absolute;
   top: -120px;
@@ -58,7 +54,6 @@ export const GlowTop = styled.div`
   opacity: 0.22;
 `;
 
-/** Soft radial glow, bottom-left (positive/green tint). */
 export const GlowBottom = styled.div`
   position: absolute;
   bottom: -140px;

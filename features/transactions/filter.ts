@@ -39,7 +39,6 @@ export function applyFilters(
   if (isEmptyFilters(filters)) return rows;
 
   const { dateFrom, dateTo } = filters;
-  // Sets give O(1) membership for the multi-select dimensions.
   const accountSet = filters.accounts.length ? new Set(filters.accounts) : null;
   const industrySet = filters.industries.length
     ? new Set(filters.industries)

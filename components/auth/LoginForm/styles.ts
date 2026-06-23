@@ -1,12 +1,10 @@
 import styled from "styled-components";
 
-/** The form column, capped to the design's comfortable reading width. */
 export const Form = styled.form`
   width: 100%;
   max-width: 392px;
 `;
 
-/** Logo lockup: rounded brand mark + wordmark. */
 export const Brand = styled.div`
   display: flex;
   align-items: center;
@@ -34,14 +32,12 @@ export const Subtitle = styled.p`
   margin: 0 0 30px;
 `;
 
-/** Stacked email + password fields. */
 export const Fields = styled.div`
   display: flex;
   flex-direction: column;
   gap: 18px;
 `;
 
-/** Non-field error banner (e.g. an unexpected failure). */
 export const FormBanner = styled.div`
   display: flex;
   align-items: center;
@@ -68,7 +64,6 @@ export const FormBanner = styled.div`
   }
 `;
 
-/** Submit button needs a touch more presence than the default lg button. */
 export const Submit = styled.div`
   margin-top: ${({ theme }) => theme.spacing.lg};
 `;

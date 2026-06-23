@@ -46,7 +46,6 @@ export function useLogin(): UseLoginResult {
       setIsPending(true);
       setError(null);
       try {
-        // Re-validate defensively; the form already guards via zodResolver.
         const parsed = loginSchema.safeParse(values);
         if (!parsed.success) {
           setError("Please check your credentials and try again.");
@@ -57,21 +56,15 @@ export function useLogin(): UseLoginResult {
 
         persistSession(createSessionToken(parsed.data.email));
 
-        // Fired before navigating — the ToastProvider lives in the root layout,
-        // so the toast survives the transition and greets the user on arrival.
         toast.success("Welcome back", {
           description: "You're signed in to your dashboard.",
         });
 
-        // `replace` so login isn't in the history stack; `refresh` re-runs the
-        // proxy/server components with the new cookie in place.
         router.replace(POST_LOGIN_PATH);
         router.refresh();
       } catch {
         setError("Something went wrong. Please try again.");
       } finally {
-        // Keep the button disabled through the navigation transition; only flip
-        // back if we stayed on the page (i.e. an error path above).
         setIsPending(false);
       }
     },

@@ -19,11 +19,6 @@ import {
   Subtitle,
 } from "./styles";
 
-/**
- * The login form (Meridian design). Form state + validation come from
- * react-hook-form + zod; the actual "sign in" side effects live in `useLogin`,
- * keeping this component focused on presentation and wiring.
- */
 export function LoginForm() {
   const { login, isPending, error: formError } = useLogin();
 

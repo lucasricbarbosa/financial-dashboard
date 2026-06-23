@@ -2,7 +2,6 @@ import styled, { css } from "styled-components";
 
 import type { StyledAlignProps, StyledByTypeProps } from "./types";
 
-/** Card shell — mirrors the reference: bordered, soft shadow, clipped corners. */
 export const Card = styled.section`
   background: ${({ theme }) => theme.colors.card};
   border: 1px solid ${({ theme }) => theme.colors.border};
@@ -32,7 +31,6 @@ export const Subtitle = styled.p`
   color: ${({ theme }) => theme.colors.mutedForeground};
 `;
 
-/** Horizontal scroll keeps the table usable on narrow viewports. */
 export const ScrollArea = styled.div`
   width: 100%;
   overflow-x: auto;
@@ -89,7 +87,6 @@ export const Td = styled.td<StyledAlignProps>`
   text-overflow: ellipsis;
 `;
 
-/** Monospaced, muted cell for date and state. */
 export const MonoCell = styled(Td)`
   font-family: ${({ theme }) => theme.typography.fontFamily.mono};
   color: ${({ theme }) => theme.colors.mutedForeground};
@@ -103,13 +100,11 @@ export const MutedCell = styled(Td)`
   color: ${({ theme }) => theme.colors.mutedForeground};
 `;
 
-/** Maps a transaction type to its domain colour (credit = success, debit = danger). */
 const typeColor = (type: StyledByTypeProps["$type"]) => css`
   ${({ theme }) =>
     type === "deposit" ? theme.colors.success : theme.colors.danger}
 `;
 
-/** Deposit/withdraw pill — tinted background, domain-coloured text. */
 export const TypeBadge = styled.span<StyledByTypeProps>`
   display: inline-flex;
   align-items: center;
@@ -125,7 +120,6 @@ export const TypeBadge = styled.span<StyledByTypeProps>`
     } 14%, transparent)`};
 `;
 
-/** Right-aligned, monospaced amount — green for credits, red for debits. */
 export const Amount = styled(Td)<StyledByTypeProps>`
   font-family: ${({ theme }) => theme.typography.fontFamily.mono};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
@@ -133,7 +127,6 @@ export const Amount = styled(Td)<StyledByTypeProps>`
   color: ${({ $type }) => typeColor($type)};
 `;
 
-/** Footer holds the result range and the pagination control. */
 export const Footer = styled.div`
   display: flex;
   align-items: center;
@@ -150,7 +143,6 @@ export const RangeLabel = styled.span`
   color: ${({ theme }) => theme.colors.mutedForeground};
 `;
 
-/** Empty state shown when no rows match (e.g. future filters exclude everything). */
 export const Empty = styled.div`
   display: flex;
   flex-direction: column;
